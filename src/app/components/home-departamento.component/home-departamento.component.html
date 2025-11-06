@@ -1,0 +1,51 @@
+<!-- component -->
+<div class="text-gray-900 bg-gray-200">
+  <div class="p-4 flex">
+    <h1 class="text-3xl">Departamentos</h1>
+  </div>
+  <div class="px-3 py-4 flex justify-center">
+    <table class="w-full text-md bg-white shadow-md rounded mb-4">
+      <thead>
+        <tr class="border-b">
+          <th class="text-left p-3 px-5">Numero</th>
+          <th class="text-left p-3 px-5">Nombre</th>
+          <th class="text-left p-3 px-5">Localidad</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (dept of departamentos(); track $index) {
+        <tr class="border-b hover:bg-orange-100 bg-gray-100">
+          <td class=""><input type="text" class="bg-transparent" /> {{ dept.numero }}</td>
+          <td class="text-left p-3 px-5">
+            <input type="text" class="bg-transparent" />{{ dept.nombre }}
+          </td>
+          <td class="text-left p-3 px-5">
+            <input type="text" class="bg-transparent" />{{ dept.localidad }}
+          </td>
+          <td class="p-3 px-5 flex justify-end">
+            <a
+              [routerLink]="['/create/', dept.numero]"
+              class="mr-3 text-sm bg-blue-500 hover:bg-blue-700 text-white py-1 px-2 rounded focus:outline-none focus:shadow-outline"
+            >
+              Editar</a
+            ><a
+              [routerLink]="['/detalles/', dept.numero]"
+              class="text-sm bg-green-500 hover:bg-green-700 text-white py-1 px-2 rounded focus:outline-none focus:shadow-outline"
+            >
+              ver Detalles
+            </a>
+            <button
+              (click)="eliminarDepartamento(dept.numero)"
+              class="text-sm bg-red-500 hover:bg-red-700 text-white py-1 px-2 rounded focus:outline-none focus:shadow-outline"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

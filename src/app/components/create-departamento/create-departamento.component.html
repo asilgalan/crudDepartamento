@@ -1,0 +1,70 @@
+<form
+  [formGroup]="createForm"
+  (ngSubmit)="onSubmit()"
+  method="POST"
+  class="max-w-lg mx-auto bg-white rounded-lg shadow-lg p-6 space-y-6"
+>
+  <!-- Header -->
+  <div class="text-center">
+    <h2 class="text-3xl font-bold text-gray-800">
+      {{ Editado() ? 'Editando Departamento' : 'Crear Departamento' }}
+    </h2>
+    <p class="text-gray-600 mt-2">Complete la información requerida</p>
+  </div>
+
+  <div class="space-y-2">
+    <label for="numero" class="block text-sm font-semibold text-gray-700">
+      🔢 Número de Identificación
+    </label>
+    <input
+      type="number"
+      id="numero"
+      name="numero"
+      formControlName="numero"
+      min="1"
+      max="9999"
+      class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition duration-200"
+      required
+    />
+  </div>
+
+  <div class="space-y-2">
+    <label for="nombre" class="block text-sm font-semibold text-gray-700">
+      👤 Nombre Completo
+    </label>
+    <input
+      type="text"
+      id="nombre"
+      name="nombre"
+      formControlName="nombre"
+      minlength="2"
+      maxlength="50"
+      class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-200 transition duration-200"
+      required
+    />
+  </div>
+
+  <div class="space-y-2">
+    <label for="localidad" class="block text-sm font-semibold text-gray-700"> 📍 Localidad </label>
+    <input
+      type="text"
+      id="localidad"
+      name="localidad"
+      formControlName="localidad"
+      minlength="2"
+      maxlength="50"
+      class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-200 transition duration-200"
+      required
+    />
+  </div>
+
+  <!-- Botones de Acción -->
+  <div class="flex space-x-3 pt-4">
+    <button
+      type="submit"
+      class="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-blue-300 disabled:cursor-not-allowed transition duration-200 font-semibold"
+    >
+      {{ Editado() ? 'Editar Registro' : 'Guardar Registro' }}
+    </button>
+  </div>
+</form>
